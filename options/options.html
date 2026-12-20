@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdBan</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <img src="../icons/128.png" alt="" width="56" height="56">
+      <div>
+        <h1 data-i18n="optTitle"></h1>
+        <p class="lead" data-i18n="optLead"></p>
+      </div>
+    </header>
+
+    <section class="stats plate" aria-labelledby="stats-h">
+      <h2 id="stats-h" data-i18n="secStats"></h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="num" id="statKumarHidden">0</span><span data-i18n="statKumarHidden"></span></div>
+        <div class="stat"><span class="num" id="statSitesBlocked">0</span><span data-i18n="statSitesBlocked"></span></div>
+        <div class="stat"><span class="num" id="statLearned">0</span><span data-i18n="statLearned"></span></div>
+        <div class="stat"><span class="num" id="statPopupsClosed">0</span><span data-i18n="statPopupsClosed"></span></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="secKumar"></h2>
+      <label class="opt"><span><b data-i18n="optKumarAds"></b><small data-i18n="optKumarAdsDesc"></small></span><input class="switch" type="checkbox" data-key="kumarAds"></label>
+      <label class="opt"><span><b data-i18n="optKumarSites"></b><small data-i18n="optKumarSitesDesc"></small></span><input class="switch" type="checkbox" data-key="kumarSites"></label>
+      <label class="opt"><span><b data-i18n="optLicensed"></b><small data-i18n="optLicensedDesc"></small></span><input class="switch" type="checkbox" data-key="licensed"></label>
+      <label class="opt"><span><b data-i18n="optClosePopups"></b><small data-i18n="optClosePopupsDesc"></small></span><input class="switch" type="checkbox" data-key="closePopups"></label>
+      <label class="opt"><span><b data-i18n="optStrict"></b><small data-i18n="optStrictDesc"></small></span><input class="switch" type="checkbox" data-key="strict"></label>
+    </section>
+
+    <section class="group">
+      <h2 data-i18n="secProtection"></h2>
+      <label class="opt"><span><b data-i18n="optAds"></b><small data-i18n="optAdsDesc"></small></span><input class="switch" type="checkbox" data-key="ads"></label>
+    </section>
+
+    <section class="group" data-list="learned">
+      <div class="group-head"><h2 data-i18n="secLearned"></h2><button class="btn btn-text" data-clear data-i18n="clearAll" hidden></button></div>
+      <ul class="domains"></ul>
+      <p class="empty" data-i18n="emptyLearned"></p>
+    </section>
+
+    <section class="group" data-list="kumarAllow">
+      <div class="group-head"><h2 data-i18n="secKumarAllow"></h2><button class="btn btn-text" data-clear data-i18n="clearAll" hidden></button></div>
+      <ul class="domains"></ul>
+      <p class="empty" data-i18n="emptyKumarAllow"></p>
+    </section>
+
+    <section class="group" data-list="allow">
+      <div class="group-head"><h2 data-i18n="secAllow"></h2><button class="btn btn-text" data-clear data-i18n="clearAll" hidden></button></div>
+      <ul class="domains"></ul>
+      <p class="empty" data-i18n="emptyAllow"></p>
+    </section>
+
+    <section class="group about">
+      <h2 data-i18n="secAbout"></h2>
+      <p data-i18n="aboutPrivacy"></p>
+      <p data-i18n="aboutLists"></p>
+      <p class="help" data-i18n="helpLine"></p>
+      <p class="links"><a href="https://adban.aliakpoyraz.com" target="_blank" rel="noopener">adban.aliakpoyraz.com</a> · <a id="privacyLink" target="_blank" rel="noopener" data-i18n="aboutPrivacyLink"></a> · <a href="https://github.com/aliakpoyraz/adban" target="_blank" rel="noopener" data-i18n="aboutSource"></a></p>
+      <p class="version" id="version"></p>
+    </section>
+  </main>
+
+  <dialog id="strictDialog">
+    <form method="dialog">
+      <h2 data-i18n="strictTitle"></h2>
+      <p data-i18n="strictBody"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" data-i18n="strictCancel" autofocus></button>
+        <button class="btn btn-primary" value="confirm" id="strictConfirm" disabled><span data-i18n="strictConfirm"></span><span class="num" id="strictCount"></span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

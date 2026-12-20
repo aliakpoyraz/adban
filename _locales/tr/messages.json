@@ -1,0 +1,231 @@
+{
+ "extName": {
+  "message": "AdBan: Reklam ve Bahis Engelleyici"
+ },
+ "extShortName": {
+  "message": "AdBan"
+ },
+ "extDescription": {
+  "message": "Reklamları, izleyicileri ve bahis reklamlarını engeller; kumar sitelerini kendiliğinden tanıyıp açılmadan durdurur."
+ },
+ "actionTitle": {
+  "message": "AdBan"
+ },
+ "popupNoSite": {
+  "message": "Bu sayfada çalışmaz"
+ },
+ "popupRequests": {
+  "message": "istek engellendi"
+ },
+ "popupGambling": {
+  "message": "bahis reklamı gizlendi"
+ },
+ "popupSite": {
+  "message": "Bu sitede engelle"
+ },
+ "popupKumar": {
+  "message": "Bahis ve kumar koruması"
+ },
+ "popupPause": {
+  "message": "AdBan’ı duraklat"
+ },
+ "popupPauseStrict": {
+  "message": "Katı mod açık: kumar koruması duraklatılmaz"
+ },
+ "popupStrictLocked": {
+  "message": "Katı mod açık. Ayarlar’dan kapatılabilir."
+ },
+ "popupSettings": {
+  "message": "Ayarlar"
+ },
+ "popupPaused": {
+  "message": "Duraklatıldı"
+ },
+ "popupSiteOff": {
+  "message": "Bu sitede kapalı"
+ },
+ "optTitle": {
+  "message": "AdBan ayarları"
+ },
+ "optLead": {
+  "message": "Reklamları ve bahis içeriğini tarayıcında süzer. Hiçbir veri toplamaz."
+ },
+ "secProtection": {
+  "message": "Reklam engelleme"
+ },
+ "optAds": {
+  "message": "Reklam ve izleyicileri engelle"
+ },
+ "optAdsDesc": {
+  "message": "EasyList, EasyPrivacy ve AdGuard Türkçe listeleri. YouTube reklamları dahil."
+ },
+ "secKumar": {
+  "message": "Bahis ve kumar"
+ },
+ "optKumarAds": {
+  "message": "Bahis reklamlarını gizle"
+ },
+ "optKumarAdsDesc": {
+  "message": "Her sitede bahis ve casino afişlerini, bağlantılarını, çerçevelerini ve sayfayı kaplayan pencerelerini kaldırır."
+ },
+ "optKumarSites": {
+  "message": "Kumar sitelerini engelle"
+ },
+ "optKumarSitesDesc": {
+  "message": "Bilinen kumar sitelerini ve içeriğinden kumar sitesi olduğu anlaşılan sayfaları açılmadan durdurur."
+ },
+ "optLicensed": {
+  "message": "Lisanslı şans oyunu sitelerini de engelle"
+ },
+ "optLicensedDesc": {
+  "message": "Nesine, Bilyoner, Misli, İddaa, Milli Piyango gibi yasal siteleri de kapsar."
+ },
+ "optClosePopups": {
+  "message": "Kumar sitesi açan sekmeleri kapat"
+ },
+ "optClosePopupsDesc": {
+  "message": "Bir sayfanın kendiliğinden açtığı kumar sekmesi, engel sayfası göstermeden kapanır."
+ },
+ "optStrict": {
+  "message": "Katı mod"
+ },
+ "optStrictDesc": {
+  "message": "Engel sayfasındaki geçiş seçeneği kalkar, duraklatma kumar korumasını durdurmaz. Kumar korumasını kapatmak için 60 saniye beklemen gerekir."
+ },
+ "strictTitle": {
+  "message": "Kumar korumasını kapatıyorsun"
+ },
+ "strictBody": {
+  "message": "Katı mod açık. Bu değişiklik 60 saniye sonra onaylanabilir. Bu süre, kararını gözden geçirmen için."
+ },
+ "strictWait": {
+  "message": "$N$ sn",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "strictConfirm": {
+  "message": "Kapat"
+ },
+ "strictCancel": {
+  "message": "Vazgeç"
+ },
+ "secAllow": {
+  "message": "Engellemenin kapalı olduğu siteler"
+ },
+ "emptyAllow": {
+  "message": "Yok. Bir sitede engellemeyi AdBan düğmesine basıp kapatabilirsin."
+ },
+ "secKumarAllow": {
+  "message": "Kumar sitesi sayılmayan siteler"
+ },
+ "emptyKumarAllow": {
+  "message": "Yok. Engel sayfasında “Bu site kumar sitesi değil” dediğin siteler burada görünür."
+ },
+ "secLearned": {
+  "message": "AdBan’ın kendi bulduğu kumar siteleri"
+ },
+ "emptyLearned": {
+  "message": "Yok. Gezdiğin sayfalarda listelerde olmayan bir kumar sitesi tanındığında buraya eklenir."
+ },
+ "remove": {
+  "message": "Kaldır"
+ },
+ "clearAll": {
+  "message": "Tümünü kaldır"
+ },
+ "secStats": {
+  "message": "Şimdiye kadar"
+ },
+ "statKumarHidden": {
+  "message": "bahis reklamı gizlendi"
+ },
+ "statSitesBlocked": {
+  "message": "kumar sitesi engellendi"
+ },
+ "statPopupsClosed": {
+  "message": "kumar sekmesi kapatıldı"
+ },
+ "statLearned": {
+  "message": "site kendiliğinden bulundu"
+ },
+ "secAbout": {
+  "message": "Gizlilik ve kaynaklar"
+ },
+ "aboutPrivacy": {
+  "message": "AdBan hiçbir veri toplamaz, saklamaz ya da göndermez ve hiçbir sunucuya istek atmaz. Listeler eklentiyle birlikte gelir, tespit tamamen tarayıcında yapılır."
+ },
+ "aboutLists": {
+  "message": "Listeler: EasyList, EasyPrivacy, AdGuard Türkçe, HaGeZi Gambling. Yazı tipi: Schibsted Grotesk."
+ },
+ "version": {
+  "message": "Sürüm $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpLine": {
+  "message": "Kumar oynamayı bırakmak istiyorsan Yeşilay Danışmanlık Merkezi’ni (YEDAM) 115’ten ücretsiz arayabilirsin."
+ },
+ "saved": {
+  "message": "Kaydedildi"
+ },
+ "strictRefused": {
+  "message": "Katı mod açıkken bu ayar buradan değiştirilemez."
+ },
+ "blkTitle": {
+  "message": "Bu site engellendi"
+ },
+ "blkReasonList": {
+  "message": "Bilinen kumar siteleri listesinde."
+ },
+ "blkReasonBrand": {
+  "message": "Adres, yasa dışı bir bahis markasına ait."
+ },
+ "blkReasonLearned": {
+  "message": "AdBan bu siteyi daha önce kumar sitesi olarak tanıdı."
+ },
+ "blkReasonPage": {
+  "message": "Sayfanın içeriği bir kumar sitesine ait: oyun menüsü, casino oyunları ve bonus teklifleri."
+ },
+ "blkBack": {
+  "message": "Önceki sayfaya dön"
+ },
+ "blkCloseTab": {
+  "message": "Sekmeyi kapat"
+ },
+ "blkNotGambling": {
+  "message": "Bu site kumar sitesi değil"
+ },
+ "blkConfirmQ": {
+  "message": "Bu site bir daha engellenmesin mi?"
+ },
+ "blkConfirm": {
+  "message": "Evet, siteyi aç"
+ },
+ "blkCancel": {
+  "message": "Vazgeç"
+ },
+ "blkStrict": {
+  "message": "Katı mod açık olduğu için bu siteye geçilemez."
+ },
+ "popupAds": {
+  "message": "Reklam engelleme"
+ },
+ "aboutSite": {
+  "message": "Site"
+ },
+ "aboutPrivacyLink": {
+  "message": "Gizlilik politikası"
+ },
+ "privacyUrl": {
+  "message": "https://adban.aliakpoyraz.com/gizlilik/"
+ },
+ "aboutSource": {
+  "message": "Kaynak kodu (MIT)"
+ }
+}

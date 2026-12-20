@@ -1,0 +1,48 @@
+.page { max-width: 680px; margin: 0 auto; padding: var(--s12) var(--s6) var(--s16); }
+
+.head { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s8); }
+.head img { flex: none; }
+.head h1 { font-size: var(--t-2xl); font-weight: 800; letter-spacing: -.02em; }
+.lead { margin: var(--s1) 0 0; color: var(--muted); font-size: var(--t-lg); }
+
+/* Sayaç levhası */
+.stats { border-radius: var(--r2); padding: var(--s5) var(--s6) var(--s6); margin-bottom: var(--s10); }
+.stats h2 { font-size: var(--t-sm); font-weight: 700; color: var(--muted); font-family: var(--font-body); }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); margin-top: var(--s3); }
+.stat { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-sm); color: var(--muted); line-height: var(--lh-tight); }
+.stat .num { font-size: var(--t-2xl); line-height: 1; color: var(--accent); }
+
+/* Gruplar: kutusuz, çizgiyle ayrılmış satırlar */
+.group { margin-bottom: var(--s10); }
+.group h2 { font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; margin-bottom: var(--s2); }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: var(--s6); padding: var(--s4) 0; border-top: 1px solid var(--line); cursor: pointer; }
+.opt > span { display: flex; flex-direction: column; gap: var(--s1); }
+.opt b { font-weight: 600; font-size: var(--t-lg); }
+.opt small { color: var(--muted); font-size: var(--t-md); }
+.opt:has(.switch:disabled) { cursor: default; }
+.opt:has(.switch:disabled) b { color: var(--muted); }
+
+.domains { list-style: none; margin: 0; padding: 0; }
+.domains li { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.domains .mono { font-size: var(--t-md); overflow-wrap: anywhere; }
+.domains:not(:empty) + .empty { display: none; }
+.empty { margin: 0; padding: var(--s3) 0; border-top: 1px solid var(--line); color: var(--muted); }
+
+.about p { margin: 0 0 var(--s3); color: var(--muted); max-width: 60ch; }
+.about .help { color: var(--ink); }
+.version { font-family: var(--font-mono); font-size: var(--t-sm); }
+
+dialog { border: 0; border-radius: var(--r2); padding: var(--s6); max-width: 420px; background: var(--panel); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .25); }
+dialog::backdrop { background: rgb(14 20 18 / .45); }
+dialog h2 { font-size: var(--t-xl); margin-bottom: var(--s2); }
+dialog p { margin: 0 0 var(--s5); color: var(--muted); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--s2); }
+#strictCount { min-width: 3ch; font-size: var(--t-md); }
+
+.toast { position: fixed; left: 50%; bottom: var(--s6); translate: -50% 0; padding: var(--s2) var(--s4); border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-size: var(--t-md); }
+
+@media (max-width: 560px) {
+  .page { padding: var(--s8) var(--s4) var(--s12); }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}

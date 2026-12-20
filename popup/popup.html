@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand"><img src="../icons/32.png" alt="" width="18" height="18"><span class="wordmark" aria-label="AdBan">Ad<span class="wm-ban">Ban</span></span></span>
+    <button class="btn btn-text" id="settings" data-i18n="popupSettings">Ayarlar</button>
+  </header>
+
+  <section class="catch plate" id="plate">
+    <div class="host mono" id="host"></div>
+    <div class="counts">
+      <div class="count"><span class="num" id="requests">0</span><span class="label" data-i18n="popupRequests"></span></div>
+      <div class="count"><span class="num" id="gambling">0</span><span class="label" data-i18n="popupGambling"></span></div>
+    </div>
+  </section>
+
+  <div class="rows">
+    <label class="row"><span data-i18n="popupSite"></span><input class="switch" type="checkbox" id="site"></label>
+    <label class="row"><span data-i18n="popupAds"></span><input class="switch" type="checkbox" id="ads"></label>
+    <label class="row">
+      <span class="text"><span data-i18n="popupKumar"></span><small id="strictNote" data-i18n="popupStrictLocked" hidden></small></span>
+      <input class="switch" type="checkbox" id="kumar">
+    </label>
+    <label class="row row-quiet">
+      <span class="text"><span data-i18n="popupPause"></span><small id="pauseNote" data-i18n="popupPauseStrict" hidden></small></span>
+      <input class="switch" type="checkbox" id="paused">
+    </label>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

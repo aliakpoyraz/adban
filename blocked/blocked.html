@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdBan</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="band plate">
+    <span class="caught mono" id="host"></span>
+  </div>
+  <main class="body">
+    <p class="brand"><img src="../icons/32.png" alt="" width="20" height="20"><span class="wordmark" aria-label="AdBan">Ad<span class="wm-ban">Ban</span></span></p>
+    <h1 data-i18n="blkTitle"></h1>
+    <p class="reason" id="reason"></p>
+
+    <div class="actions" id="actions">
+      <button class="btn btn-primary" id="back" data-i18n="blkBack"></button>
+      <button class="btn btn-text" id="notGambling" data-i18n="blkNotGambling"></button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <p data-i18n="blkConfirmQ"></p>
+      <div class="actions">
+        <button class="btn btn-ghost" id="allow" data-i18n="blkConfirm"></button>
+        <button class="btn btn-text" id="cancel" data-i18n="blkCancel"></button>
+      </div>
+    </div>
+    <p class="strict" id="strict" data-i18n="blkStrict" hidden></p>
+
+    <p class="help" data-i18n="helpLine"></p>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

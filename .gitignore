@@ -1,0 +1,12 @@
+_metadata/
+dist/
+.DS_Store
+node_modules/
+test/out/
+.playwright-cli/
+CLAUDE.md
+AGENTS.md
+.claude/
+graphify-out/
+site/dist/
+store/

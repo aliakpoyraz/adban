@@ -1,0 +1,231 @@
+{
+ "extName": {
+  "message": "AdBan: Ad & Gambling Blocker"
+ },
+ "extShortName": {
+  "message": "AdBan"
+ },
+ "extDescription": {
+  "message": "Blocks ads, trackers and betting ads, and recognizes gambling sites on its own to stop them before they load."
+ },
+ "actionTitle": {
+  "message": "AdBan"
+ },
+ "popupNoSite": {
+  "message": "Not available on this page"
+ },
+ "popupRequests": {
+  "message": "requests blocked"
+ },
+ "popupGambling": {
+  "message": "betting ads hidden"
+ },
+ "popupSite": {
+  "message": "Block on this site"
+ },
+ "popupKumar": {
+  "message": "Betting & gambling protection"
+ },
+ "popupPause": {
+  "message": "Pause AdBan"
+ },
+ "popupPauseStrict": {
+  "message": "Strict mode: gambling protection keeps running"
+ },
+ "popupStrictLocked": {
+  "message": "Strict mode is on. Turn it off in Settings."
+ },
+ "popupSettings": {
+  "message": "Settings"
+ },
+ "popupPaused": {
+  "message": "Paused"
+ },
+ "popupSiteOff": {
+  "message": "Off on this site"
+ },
+ "optTitle": {
+  "message": "AdBan settings"
+ },
+ "optLead": {
+  "message": "Filters ads and betting content in your browser. Collects no data."
+ },
+ "secProtection": {
+  "message": "Ad blocking"
+ },
+ "optAds": {
+  "message": "Block ads and trackers"
+ },
+ "optAdsDesc": {
+  "message": "EasyList, EasyPrivacy and AdGuard Turkish lists. Includes YouTube ads."
+ },
+ "secKumar": {
+  "message": "Betting & gambling"
+ },
+ "optKumarAds": {
+  "message": "Hide betting ads"
+ },
+ "optKumarAdsDesc": {
+  "message": "Removes betting and casino banners, links, frames and overlays on every site."
+ },
+ "optKumarSites": {
+  "message": "Block gambling sites"
+ },
+ "optKumarSitesDesc": {
+  "message": "Stops known gambling sites, and pages whose content shows they are gambling sites, before they open."
+ },
+ "optLicensed": {
+  "message": "Also block licensed betting sites"
+ },
+ "optLicensedDesc": {
+  "message": "Also covers legal Turkish sites such as Nesine, Bilyoner, Misli, İddaa and Milli Piyango."
+ },
+ "optClosePopups": {
+  "message": "Close tabs that open gambling sites"
+ },
+ "optClosePopupsDesc": {
+  "message": "A gambling tab opened by another page closes without showing the block page."
+ },
+ "optStrict": {
+  "message": "Strict mode"
+ },
+ "optStrictDesc": {
+  "message": "Removes the way past the block page, and pausing no longer stops gambling protection. Turning gambling protection off takes a 60-second wait."
+ },
+ "strictTitle": {
+  "message": "You are turning gambling protection off"
+ },
+ "strictBody": {
+  "message": "Strict mode is on. You can confirm this change after 60 seconds. The wait gives you time to reconsider."
+ },
+ "strictWait": {
+  "message": "$N$ s",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "strictConfirm": {
+  "message": "Turn off"
+ },
+ "strictCancel": {
+  "message": "Keep it on"
+ },
+ "secAllow": {
+  "message": "Sites where blocking is off"
+ },
+ "emptyAllow": {
+  "message": "None. Turn blocking off for a site from the AdBan button."
+ },
+ "secKumarAllow": {
+  "message": "Sites marked as not gambling"
+ },
+ "emptyKumarAllow": {
+  "message": "None. Sites you mark as not gambling on the block page appear here."
+ },
+ "secLearned": {
+  "message": "Gambling sites AdBan found on its own"
+ },
+ "emptyLearned": {
+  "message": "None. When AdBan recognizes a gambling site that is not on its lists, it is added here."
+ },
+ "remove": {
+  "message": "Remove"
+ },
+ "clearAll": {
+  "message": "Remove all"
+ },
+ "secStats": {
+  "message": "So far"
+ },
+ "statKumarHidden": {
+  "message": "betting ads hidden"
+ },
+ "statSitesBlocked": {
+  "message": "gambling sites blocked"
+ },
+ "statPopupsClosed": {
+  "message": "gambling tabs closed"
+ },
+ "statLearned": {
+  "message": "sites found on its own"
+ },
+ "secAbout": {
+  "message": "Privacy and sources"
+ },
+ "aboutPrivacy": {
+  "message": "AdBan collects, stores and sends no data and makes no requests to any server. Lists ship with the extension and detection runs entirely in your browser."
+ },
+ "aboutLists": {
+  "message": "Lists: EasyList, EasyPrivacy, AdGuard Turkish, HaGeZi Gambling. Typeface: Schibsted Grotesk."
+ },
+ "version": {
+  "message": "Version $N$",
+  "placeholders": {
+   "n": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpLine": {
+  "message": "If you want to stop gambling and you are in Türkiye, Yeşilay’s free YEDAM line is 115."
+ },
+ "saved": {
+  "message": "Saved"
+ },
+ "strictRefused": {
+  "message": "This can’t be changed here while strict mode is on."
+ },
+ "blkTitle": {
+  "message": "This site is blocked"
+ },
+ "blkReasonList": {
+  "message": "It is on the list of known gambling sites."
+ },
+ "blkReasonBrand": {
+  "message": "The address belongs to an illegal betting brand."
+ },
+ "blkReasonLearned": {
+  "message": "AdBan has already recognized this site as a gambling site."
+ },
+ "blkReasonPage": {
+  "message": "The page content belongs to a gambling site: game menus, casino games and bonus offers."
+ },
+ "blkBack": {
+  "message": "Go back"
+ },
+ "blkCloseTab": {
+  "message": "Close tab"
+ },
+ "blkNotGambling": {
+  "message": "This is not a gambling site"
+ },
+ "blkConfirmQ": {
+  "message": "Stop blocking this site?"
+ },
+ "blkConfirm": {
+  "message": "Yes, open the site"
+ },
+ "blkCancel": {
+  "message": "Cancel"
+ },
+ "blkStrict": {
+  "message": "Strict mode is on, so this site can’t be opened."
+ },
+ "popupAds": {
+  "message": "Ad blocking"
+ },
+ "aboutSite": {
+  "message": "Website"
+ },
+ "aboutPrivacyLink": {
+  "message": "Privacy policy"
+ },
+ "privacyUrl": {
+  "message": "https://adban.aliakpoyraz.com/privacy/"
+ },
+ "aboutSource": {
+  "message": "Source code (MIT)"
+ }
+}
