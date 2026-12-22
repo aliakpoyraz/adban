@@ -10,8 +10,8 @@ import { iconSvg, RED } from './icon.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'site', 'dist');
 const ORIGIN = 'https://adban.aliakpoyraz.com';
-// Mağaza onayından sonra eklentinin adresi buraya yazılır; boşken düğme "yakında" der.
-const STORE_URL = '';
+// Eklentinin mağaza adresi; boşken düğme "yakında" der.
+const STORE_URL = 'https://chromewebstore.google.com/detail/adban-reklam-ve-bahis-eng/lngblmcmemjkpjmogdhgpoocdaadicik';
 const EMAIL = 'iletisim@aliakpoyraz.com';
 const REPO = 'https://github.com/aliakpoyraz/adban';
 const UPDATED = { tr: '20 Aralık 2026', en: 'December 20, 2026' };
@@ -286,5 +286,5 @@ await writeFile(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UT
 ${['/', '/en/', '/gizlilik/', '/privacy/'].map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
-await writeFile(path.join(OUT, 'llms.txt'), `# AdBan\n\n> ${T.en.desc}\n\n- [Home (Turkish)](${ORIGIN}/)\n- [Home (English)](${ORIGIN}/en/)\n- [Privacy policy](${ORIGIN}/privacy/)\n- [Source code, MIT](${REPO})\n`);
+await writeFile(path.join(OUT, 'llms.txt'), `# AdBan\n\n> ${T.en.desc}\n\n- [Home (Turkish)](${ORIGIN}/)\n- [Home (English)](${ORIGIN}/en/)\n- [Privacy policy](${ORIGIN}/privacy/)\n- [Chrome Web Store](${STORE_URL})\n- [Source code, MIT](${REPO})\n`);
 console.log('site:', path.relative(ROOT, OUT));

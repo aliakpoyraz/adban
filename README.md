@@ -2,6 +2,8 @@
 
 Chrome (MV3) eklentisi. Reklamları ve izleyicileri engeller, bahis/casino reklamlarını her sitede gizler, kumar sitelerini açılmadan durdurur.
 
+**Chrome Web Mağazası:** [AdBan'ı Chrome'a ekle](https://chromewebstore.google.com/detail/adban-reklam-ve-bahis-eng/lngblmcmemjkpjmogdhgpoocdaadicik), ücretsiz.
+
 Site: https://adban.aliakpoyraz.com · Kaynak: https://github.com/aliakpoyraz/adban
 
 ## Yapı
