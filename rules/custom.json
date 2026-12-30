@@ -1,3 +1,6 @@
 [
-  { "id": 1, "priority": 1, "action": { "type": "block" }, "condition": { "requestDomains": ["marmorated.pics"] } }
+  { "id": 1, "priority": 1, "action": { "type": "block" }, "condition": { "requestDomains": ["marmorated.pics"] } },
+  { "id": 2, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "/data/siropu/am/user/", "resourceTypes": ["image", "media"] } },
+  { "id": 3, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||pvpizle.com/api/public/ads", "resourceTypes": ["xmlhttprequest"] } },
+  { "id": 4, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||pvpizle.com/api/uploads/ads/", "resourceTypes": ["image", "media"] } }
 ]

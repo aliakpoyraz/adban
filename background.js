@@ -1,5 +1,6 @@
 import './kumar/core.js';
 import { familyOf } from './sites/families.js';
+import { CUSTOM, CUSTOM_CSS } from './sites/custom.js';
 
 const K = globalThis.ADBAN;
 const HIDE = '{display:none!important}';
@@ -46,9 +47,10 @@ async function cssFor(host, family) {
   const chain = domainChain(host);
   const skip = new Set(chain.flatMap((d) => except[d] || []));
   const hosts = family ? [...new Set([...chain, ...(await hostsOf(family))])] : chain;
-  const selectors = new Set([...hosts.flatMap((d) => hide[d] || []), ...(family?.hide || [])]);
+  const selectors = new Set([...hosts.flatMap((d) => hide[d] || []), ...['*', ...chain].flatMap((d) => CUSTOM[d] || []), ...(family?.hide || [])]);
   const lines = [...selectors].filter((s) => !skip.has(s)).map((s) => s + HIDE);
   if (family?.css) lines.push(...family.css);
+  lines.push(...chain.flatMap((d) => CUSTOM_CSS[d] || []));
   if (skip.size) {
     // İstisnası olan sitelerde genel CSS kayıtlı değil; süzülmüş hali buradan gider.
     genericLines ??= load('cosmetic/generic.css').then((r) => r.text()).then((t) => t.split('\n'));
