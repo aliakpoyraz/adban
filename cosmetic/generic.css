@@ -1312,6 +1312,7 @@
 #adsLREC{display:none!important}
 #adsLeft{display:none!important}
 #adsLinkFooter{display:none!important}
+#adsMiddle{display:none!important}
 #adsMobileFixed{display:none!important}
 #adsMpu{display:none!important}
 #adsPanel{display:none!important}
@@ -4026,6 +4027,7 @@
 #upper_advertising{display:none!important}
 #upper_small_ad{display:none!important}
 #upperad{display:none!important}
+#vastnode{display:none!important}
 #velsof_wheel_container{display:none!important}
 #vert-ads{display:none!important}
 #vertAd2{display:none!important}
@@ -5188,7 +5190,6 @@
 .ad-notice-small{display:none!important}
 .ad-observer{display:none!important}
 .ad-oms{display:none!important}
-.ad-on{display:none!important}
 .ad-on-top{display:none!important}
 .ad-one{display:none!important}
 .ad-other{display:none!important}
@@ -12839,6 +12840,7 @@ DFP-AD{display:none!important}
 [href^="https://aads.com/campaigns/"]{display:none!important}
 [href^="https://ad.admitad.com/"]{display:none!important}
 [href^="https://ad1.adfarm1.adition.com/"]{display:none!important}
+[href^="https://affil.trezor.io"]{display:none!important}
 [href^="https://affiliate.fastcomet.com/"] > img{display:none!important}
 [href^="https://antiagingbed.com/discount/"] > img{display:none!important}
 [href^="https://ap.octopuspop.com/click/"] > img{display:none!important}
@@ -13631,6 +13633,7 @@ div[id^="zergnet-widget"]{display:none!important}
 .section-subheader > .section-hotel-prices-header{display:none!important}
 #cxense-recs-in-article{display:none!important}
 .embed-responsive-trendmd{display:none!important}
+div[class="tema4-liste-reklam"]{display:none!important}
 div[class$="-reklam-satir"]{display:none!important}
 .header-nav > a[href="/"] ~ a[href][target="_blank"]{display:none!important}
 .background-link > a[target="_blank"]{display:none!important}
