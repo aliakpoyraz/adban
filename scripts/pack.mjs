@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = [
   'manifest.json', 'background.js', 'content.js', 'LICENSE', 'NOTICES.md',
-  '_locales', 'blocked', 'cosmetic', 'icons', 'kumar', 'options', 'popup', 'rules', 'sites', 'ui', 'youtube',
+  '_locales', 'blocked', 'cosmetic', 'icons', 'kumar', 'options', 'popup', 'rules', 'sites', 'smart', 'ui', 'youtube',
 ];
 const { version } = JSON.parse(await readFile(path.join(ROOT, 'manifest.json'), 'utf8'));
 const out = path.join(ROOT, 'dist', `adban-${version}.zip`);

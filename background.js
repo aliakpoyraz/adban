@@ -11,7 +11,7 @@ const SUB_TYPES = ['sub_frame', 'script', 'image', 'media', 'xmlhttprequest', 'p
 const LEARNED_MAX = 5000;
 
 export const DEFAULTS = {
-  paused: false, allow: [], ads: true,
+  paused: false, allow: [], ads: true, smart: true, smartAllow: [],
   kumarAds: true, kumarSites: true, licensed: false, strict: false, closePopups: true,
   kumarAllow: [], learned: [],
 };
@@ -147,6 +147,7 @@ async function apply() {
       script('youtube', YOUTUBE, { js: ['youtube/skip.js'], css: ['youtube/hide.css'] }),
     );
   }
+  if (adsOn && s.smart) scripts.push({ ...script('smart', WEB, { js: ['kumar/core.js', 'smart/detect.js'] }), allFrames: false });
   if (k.ads || k.sites) {
     scripts.push(script('kumar', WEB, { js: ['kumar/core.js', 'kumar/detect.js'], matchOriginAsFallback: true }, s.strict ? [] : off));
   }
@@ -234,6 +235,15 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
         if (!css) return;
         return chrome.scripting.insertCSS({ target, css, origin: 'USER' });
       }).catch(() => {}); // sekme/çerçeve bu arada kapanmış olabilir
+      return;
+    }
+    case 'smart-allow': {
+      if (!fromPage || sender.frameId !== 0 || typeof message.sig !== 'string') return;
+      enqueue(async () => {
+        const { smartAllow } = await settings();
+        const entry = `${K.site(new URL(sender.url).hostname)} ${message.sig.slice(0, 200)}`;
+        await chrome.storage.local.set({ smartAllow: [...new Set([...smartAllow, entry])].slice(-LEARNED_MAX) });
+      });
       return;
     }
     case 'kumar-reset':

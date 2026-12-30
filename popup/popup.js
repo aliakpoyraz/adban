@@ -1,4 +1,4 @@
-import { translate, formatNumber, save } from '../ui/i18n.js';
+import { t, translate, formatNumber, save } from '../ui/i18n.js';
 
 translate();
 const $ = (id) => document.getElementById(id);
@@ -52,4 +52,15 @@ $('kumar').addEventListener('change', () => {
   apply({ kumarAds: on, kumarSites: on });
 });
 $('paused').addEventListener('change', () => apply({ paused: $('paused').checked }));
+
+// Akıllı algılamanın bu sayfada gizledikleri (sayım içerik betiğinde tutulur)
+const askSmart = (message) => chrome.tabs.sendMessage(tab.id, message, { frameId: 0 }).catch(() => null);
+function renderSmart(state) {
+  $('smartRow').hidden = !state?.count && !state?.revealed;
+  if (!state) return;
+  $('smartCount').textContent = t('smartCount', formatNumber(state.count));
+  $('smartShow').textContent = t(state.revealed ? 'smartHide' : 'smartShow');
+  $('smartShow').onclick = async () => renderSmart(await askSmart({ type: 'smart-reveal', on: !state.revealed }));
+}
+if (host) renderSmart(await askSmart({ type: 'smart-state' }));
 $('settings').addEventListener('click', () => { chrome.runtime.openOptionsPage(); window.close(); });

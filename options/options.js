@@ -3,7 +3,7 @@ import { t, translate, formatNumber, save } from '../ui/i18n.js';
 translate();
 const $ = (id) => document.getElementById(id);
 const DEFAULTS = {
-  paused: false, allow: [], ads: true, kumarAds: true, kumarSites: true, licensed: false,
+  paused: false, allow: [], ads: true, smart: true, smartAllow: [], kumarAds: true, kumarSites: true, licensed: false,
   strict: false, closePopups: true, kumarAllow: [], learned: [], stats: {},
 };
 const GUARDED = ['kumarAds', 'kumarSites', 'strict']; // katı modda kapatılması beklemeli
@@ -97,7 +97,7 @@ for (const section of document.querySelectorAll('[data-list]')) {
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && (changes.learned || changes.stats)) load();
+  if (area === 'local' && (changes.learned || changes.stats || changes.smartAllow)) load();
 });
 
 load();

@@ -227,5 +227,29 @@
  },
  "aboutSource": {
   "message": "Source code (MIT)"
+ },
+ "optSmart": {
+  "message": "Smart detection"
+ },
+ "optSmartDesc": {
+  "message": "Recognizes ads missing from the filter lists by their link, size and position, and hides them. If something is hidden by mistake, bring it back with \"Show\" in the AdBan popup."
+ },
+ "secSmartAllow": {
+  "message": "Marked as not an ad"
+ },
+ "emptySmartAllow": {
+  "message": "Items that smart detection hid and you restored appear here."
+ },
+ "smartCount": {
+  "message": "Smart detection: $1 hidden"
+ },
+ "smartShow": {
+  "message": "Show"
+ },
+ "smartHide": {
+  "message": "Hide again"
+ },
+ "smartNotAd": {
+  "message": "Not an ad"
  }
 }

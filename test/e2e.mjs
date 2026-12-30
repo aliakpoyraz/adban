@@ -11,7 +11,7 @@ const EXT = process.env.EXT || path.resolve(HERE, '..');
 const core = process.env.PLAYWRIGHT_CORE || '/opt/homebrew/lib/node_modules/@playwright/cli/node_modules/playwright-core/index.mjs';
 const { chromium } = await import(pathToFileURL(core).href);
 
-const SITES = { 'ornekdizi.com': 'dizi.html', 'luckyspinz.io': 'casino.html', 'gundemhaber.com': 'news.html' };
+const SITES = { 'ornekdizi.com': 'dizi.html', 'luckyspinz.io': 'casino.html', 'gundemhaber.com': 'news.html', 'forum.turkmmo.com': 'siropu.html', 'pvpizle.com': 'pvpizle.html', 'yenioyunforumu.com': 'smart.html' };
 const server = http.createServer(async (req, res) => {
   const host = (req.headers.host || '').split(':')[0].replace(/^www\./, '');
   if (req.url.match(/\.(gif|jpg|png)$/)) { res.writeHead(404); return res.end(); }
@@ -54,7 +54,7 @@ try {
   }));
   check('dinamik kurallar yazıldı', info.dynamic.includes(10) && info.dynamic.includes(11) && info.dynamic.filter((id) => id >= 100).length >= 120, info.dynamic.length + ' kural');
   check('statik kural setleri açık', info.rulesets.length === 4, info.rulesets.join(','));
-  check('içerik betikleri kayıtlı', ['generic', 'content', 'kumar', 'youtube'].every((id) => info.scripts.includes(id)), info.scripts.join(','));
+  check('içerik betikleri kayıtlı', ['generic', 'content', 'smart', 'kumar', 'youtube'].every((id) => info.scripts.includes(id)), info.scripts.join(','));
 
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`sayfa: ${e.message}`));
@@ -74,11 +74,61 @@ try {
   const tabCount = await sw.evaluate(async () => Object.values((await chrome.storage.session.get('tabs')).tabs || {}));
   check('sekme sayacı', tabCount.some((n) => n >= 8), JSON.stringify(tabCount));
 
+  // Listelerde olmayan siteye özel kurallar (sites/custom.js, rules/custom.json)
+  await page.goto(url('forum.turkmmo.com'));
+  await page.waitForTimeout(800);
+  check('turkmmo giydirmesi gizlendi', (await visible('#skin')) === false);
+  check('turkmmo içeriği görünür', (await visible('#topic')) === true);
+  await page.waitForTimeout(1200);
+  check('boş reklam alanı kapandı', (await visible('#gap > div')) === false);
+  check('yalnız "Reklam" yazan kutu kapandı', (await visible('#labelled')) === false);
+  check('slayt açık kaldı', (await visible('#slides')) === true);
+  check('iskelet ekran açık kaldı', (await visible('#skeleton')) === true);
+  check('menü düğmesi açık kaldı', (await visible('#menu .acici')) === true && (await visible('#icon')) === true);
+  const lateClosed = (await visible('#late')) === false;
+  await page.evaluate(() => { document.querySelector('#late').innerHTML = '<p>Gerçek içerik</p>'; });
+  await page.waitForTimeout(1200);
+  check('sonradan dolan kutu geri açıldı', lateClosed && (await visible('#late')) === true);
+  await page.goto(url('pvpizle.com'));
+  await page.waitForTimeout(800);
+  check('pvpizle reklam kartı gizlendi', (await visible('#ad-1')) === false);
+  check('pvpizle videosu görünür', (await visible('#video-1')) === true);
+  const blocks = (u, type) => sw.evaluate(async ([target, t]) => (await chrome.declarativeNetRequest.testMatchOutcome(
+    { url: target, type: t, initiator: new URL(target).origin })).matchedRules.some((r) => r.rulesetId === 'custom'), [u, type]);
+  check('pvpizle reklam ucu engelli', await blocks('https://api.pvpizle.com/api/public/ads?type=popup', 'xmlhttprequest'));
+  check('pvpizle video ucu açık', !(await blocks('https://api.pvpizle.com/api/public/videos', 'xmlhttprequest')));
+  check('siropu görseli engelli', await blocks('https://forum.turkmmo.com/data/siropu/am/user/a.gif', 'image'));
+
+  // Akıllı algılama: hiçbir listede olmayan site
+  await page.goto(url('yenioyunforumu.com'));
+  await page.waitForTimeout(1500);
+  for (const id of ['s-skin', 's-boxwrap', 's-rel', 's-popup', 's-modal', 's-backdrop']) check(`akıllı: gizlendi #${id}`, (await visible(`#${id}`)) === false);
+  for (const id of ['k-news', 'k-partner', 'k-ref', 'k-article', 'k-post', 'k-own', 'k-sponsor', 'k-side']) check(`akıllı: görünür #${id}`, (await visible(`#${id}`)) === true);
+  check('akıllı: kaydırma açıldı', await page.evaluate(() => getComputedStyle(document.body).overflowY !== 'hidden'));
+  const ask = (message) => sw.evaluate(async (m) => {
+    const [tab] = await chrome.tabs.query({ url: '*://yenioyunforumu.com/*' });
+    return chrome.tabs.sendMessage(tab.id, m, { frameId: 0 });
+  }, message);
+  check('akıllı: sayım', (await ask({ type: 'smart-state' })).count === 5, JSON.stringify(await ask({ type: 'smart-state' })));
+  await ask({ type: 'smart-reveal', on: true });
+  check('akıllı: göster geri açtı', (await visible('#s-rel')) === true && (await visible('#s-boxwrap')) === true);
+  await page.waitForTimeout(500);
+  const relBox = await page.evaluate(() => { const r = document.querySelector('#s-rel img').getBoundingClientRect(); return { x: r.left, y: r.top }; });
+  await page.evaluate(() => { for (const id of ['s-popup', 's-modal', 's-backdrop']) document.getElementById(id).style.pointerEvents = 'none'; });
+  await page.mouse.click(relBox.x + 30, relBox.y + 20);
+  await page.waitForTimeout(500);
+  check('akıllı: "Reklam değil" kaydedildi', (await sw.evaluate(async () => (await chrome.storage.local.get('smartAllow')).smartAllow || [])).includes('yenioyunforumu.com link:hosting.example'));
+  await page.goto(url('yenioyunforumu.com'));
+  await page.waitForTimeout(1500);
+  check('akıllı: bir daha gizlenmiyor', (await visible('#s-rel')) === true && (await visible('#s-skin')) === false);
+
   // 2) Marka kalıbı ve liste
   await page.goto(url('casibom913.com', '/giris')).catch(() => {});
   check('marka adresi engellendi', page.url().startsWith(`chrome-extension://${extId}/blocked/blocked.html?r=brand`), page.url());
   check('engel sayfasında alan adı', (await page.textContent('#host')) === 'casibom913.com');
-  await page.goto(url('1king-casino.fr')).catch(() => {});
+  // Liste tazelendikçe adresler değişir; örnek paketteki listeden seçilir.
+  const domains = JSON.parse(await readFile(path.join(EXT, 'kumar/domains.json'), 'utf8'));
+  await page.goto(url(domains.find((d) => /^[a-z0-9]+-casino\.[a-z]+$/.test(d)))).catch(() => {});
   check('listedeki site engellendi', page.url().includes('blocked.html?r=list'), page.url());
   await page.goto(url('nesine.com')).catch(() => {});
   check('lisanslı site varsayılan açık', page.url().startsWith('http://nesine.com'), page.url());

@@ -227,5 +227,29 @@
  },
  "aboutSource": {
   "message": "Kaynak kodu (MIT)"
+ },
+ "optSmart": {
+  "message": "Akıllı algılama"
+ },
+ "optSmartDesc": {
+  "message": "Filtre listelerinde olmayan reklamları bağlantısından, ölçüsünden ve konumundan tanıyıp gizler. Yanlış gizleneni AdBan penceresindeki \"Göster\" ile geri açabilirsin."
+ },
+ "secSmartAllow": {
+  "message": "Reklam değil dediklerin"
+ },
+ "emptySmartAllow": {
+  "message": "Akıllı algılamanın gizleyip senin geri açtıkların burada görünür."
+ },
+ "smartCount": {
+  "message": "Akıllı algılama: $1 öğe gizlendi"
+ },
+ "smartShow": {
+  "message": "Göster"
+ },
+ "smartHide": {
+  "message": "Yeniden gizle"
+ },
+ "smartNotAd": {
+  "message": "Reklam değil"
  }
 }

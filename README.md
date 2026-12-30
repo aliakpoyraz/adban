@@ -15,6 +15,8 @@ Site: https://adban.aliakpoyraz.com · Kaynak: https://github.com/aliakpoyraz/ad
 | `kumar/detect.js` | İçerik betiği: bahis reklamı süzgeci + sayfanın kumar sitesi olup olmadığını puanlama |
 | `kumar/domains.json` | HaGeZi Gambling mini listesi (build üretir) |
 | `content.js`, `cosmetic/`, `sites/` | Siteye özel gizleme (EasyList kozmetik kuralları, alan adı değiştiren site aileleri) |
+| `smart/detect.js` | Akıllı algılama: listelerde olmayan reklamları bağlantı, yol, ölçü, konum ve etiket izlerinden puanlar; "Göster" ile geri açılır |
+| `sites/custom.js`, `rules/custom.json` | Elle yazılan siteye özel kurallar (build dokunmaz) |
 | `youtube/` | YouTube reklam ayıklama |
 | `popup/`, `options/`, `blocked/` | Arayüz; ortak token'lar `ui/tokens.css`, metinler `_locales/{tr,en}` |
 
