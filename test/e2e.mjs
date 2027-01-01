@@ -189,6 +189,25 @@ try {
   check('popup çizildi', (await pop.textContent('#host')).length > 0 && (await pop.isChecked('#ads')));
 
   check('sayfa/betik hatası yok', errors.length === 0, errors.join(' | '));
+
+  // YouTube: istek reklamsız oturum istemeli, yanıttaki reklam alanları ayıklanmalı
+  const yt = await ctx.newPage();
+  await yt.goto(url('www.youtube-nocookie.com'), { waitUntil: 'load' });
+  const ytr = await yt.evaluate(() => {
+    const context = { client: { clientName: 'WEB' } };
+    const playbackContext = { contentPlaybackContext: {} };
+    const body = { context, playerRequest: { videoId: 'a', params: 'x', playbackContext }, watchNextRequest: { params: 'y' } };
+    const sent = JSON.parse(JSON.stringify(body));
+    return {
+      nested: sent.playerRequest.params, next: sent.watchNextRequest.params, original: body.playerRequest.params,
+      flat: JSON.parse(JSON.stringify({ context, videoId: 'a', playbackContext })).params,
+      other: JSON.stringify({ context, params: 'z' }).includes('"z"'),
+      pruned: Object.keys(JSON.parse('{"adSlots":[1],"videoDetails":{}}')).join(),
+    };
+  });
+  check('YouTube isteği reklamsız gönderiliyor', ytr.nested === 'eAFgAQ' && ytr.flat === 'eAFgAQ', JSON.stringify(ytr));
+  check('YouTube: diğer istekler değişmiyor', ytr.next === 'y' && ytr.original === 'x' && ytr.other && ytr.pruned === 'videoDetails');
+  await yt.close();
 } finally {
   await ctx.close();
   server.close();
